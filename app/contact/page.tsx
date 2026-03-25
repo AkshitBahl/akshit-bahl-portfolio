@@ -1,0 +1,130 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { FaEnvelope, FaPhoneAlt, FaMapMarkerAlt, FaPaperPlane } from "react-icons/fa";
+
+export default function Contact() {
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: { opacity: 1, transition: { staggerChildren: 0.2 } }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
+  };
+
+  return (
+    <main className="min-h-screen text-white py-24 px-8 md:px-24 flex justify-center items-center">
+      <div className="max-w-6xl w-full">
+        <motion.h1 
+          className="text-5xl md:text-6xl font-extrabold mb-16 text-center text-transparent bg-clip-text bg-gradient-to-r from-red-400 to-rose-600 drop-shadow-lg"
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+        >
+          Get In Touch
+        </motion.h1>
+
+        <motion.div 
+          className="grid grid-cols-1 md:grid-cols-2 gap-12 bg-gray-900 border border-gray-800 rounded-3xl p-8 md:p-12 shadow-2xl"
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+        >
+          {/* Contact Information Side */}
+          <div className="space-y-8 flex flex-col justify-center">
+            <motion.h2 variants={itemVariants} className="text-3xl font-bold text-white mb-4">
+              Let's Connect
+            </motion.h2>
+            <motion.p variants={itemVariants} className="text-gray-400 leading-relaxed">
+              Whether you have a question, a project idea, or just want to say hi, my inbox is always open. I'll try my best to get back to you!
+            </motion.p>
+            
+            <div className="space-y-6 mt-8">
+              <motion.div variants={itemVariants} className="flex items-center gap-4 text-gray-300 hover:text-rose-400 transition-colors">
+                <div className="w-12 h-12 bg-gray-800 rounded-full flex items-center justify-center text-rose-500">
+                  <FaEnvelope className="text-xl" />
+                </div>
+                <span className="text-lg font-medium">akshitbahl.ab@gmail.com</span> {/*  */}
+              </motion.div>
+
+              <motion.div variants={itemVariants} className="flex items-center gap-4 text-gray-300 hover:text-rose-400 transition-colors">
+                <div className="w-12 h-12 bg-gray-800 rounded-full flex items-center justify-center text-rose-500">
+                  <FaPhoneAlt className="text-xl" />
+                </div>
+                <span className="text-lg font-medium">+32 465494625</span> {/*  */}
+              </motion.div>
+
+              <motion.div variants={itemVariants} className="flex items-center gap-4 text-gray-300 hover:text-rose-400 transition-colors">
+                <div className="w-12 h-12 bg-gray-800 rounded-full flex items-center justify-center text-rose-500">
+                  <FaMapMarkerAlt className="text-xl" />
+                </div>
+                <span className="text-lg font-medium">Brussels, Belgium</span> {/* [cite: 13] */}
+              </motion.div>
+            </div>
+          </div>
+
+          {/* Contact Form Side */}
+          <motion.form 
+            variants={itemVariants}
+            // FormSubmit Endpoint: Requires you to click a verification link sent to your email on the very first submission
+            action="https://formsubmit.co/akshitbahl.ab@gmail.com" 
+            method="POST"
+            className="flex flex-col gap-6"
+          >
+            {/* FormSubmit Configuration (Hidden fields) */}
+            <input type="hidden" name="_subject" value="New Contact Form Submission from Portfolio!" />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="hidden" name="_template" value="table" />
+
+            <div className="flex flex-col gap-2">
+              <label htmlFor="name" className="text-gray-400 font-medium ml-1">Your Name</label>
+              <input 
+                type="text" 
+                name="name" 
+                id="name" 
+                required 
+                className="bg-gray-800 border border-gray-700 text-white text-sm rounded-xl focus:ring-rose-500 focus:border-rose-500 block w-full p-4 transition-colors" 
+                placeholder="John Doe" 
+              />
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <label htmlFor="email" className="text-gray-400 font-medium ml-1">Your Email</label>
+              <input 
+                type="email" 
+                name="email" 
+                id="email" 
+                required 
+                className="bg-gray-800 border border-gray-700 text-white text-sm rounded-xl focus:ring-rose-500 focus:border-rose-500 block w-full p-4 transition-colors" 
+                placeholder="john@example.com" 
+              />
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <label htmlFor="message" className="text-gray-400 font-medium ml-1">Your Message</label>
+              <textarea 
+                name="message" 
+                id="message" 
+                rows={5} 
+                required 
+                className="bg-gray-800 border border-gray-700 text-white text-sm rounded-xl focus:ring-rose-500 focus:border-rose-500 block w-full p-4 transition-colors resize-none" 
+                placeholder="How can I help you?" 
+              />
+            </div>
+
+            <motion.button 
+              type="submit"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              className="mt-4 flex items-center justify-center gap-2 w-full text-white bg-gradient-to-r from-red-500 to-rose-600 hover:from-red-600 hover:to-rose-700 font-bold rounded-xl text-lg px-5 py-4 text-center transition-all shadow-lg shadow-rose-500/30"
+            >
+              <FaPaperPlane /> Send Message
+            </motion.button>
+          </motion.form>
+        </motion.div>
+      </div>
+    </main>
+  );
+}
