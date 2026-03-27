@@ -113,24 +113,28 @@ export default function Home() {
           </div>
 
           {/* RIGHT COLUMN: 3D Rotating Carousel */}
-          <div className="hidden lg:flex relative h-[600px] w-full items-center justify-center perspective-[1200px]">
+          <div className="hidden lg:flex relative h-[600px] w-full items-center justify-center perspective-[1000px]">
             <motion.div
               // This spins the entire cylinder 360 degrees endlessly
-              animate={{ rotateY: [0, -360] }}
-              transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-              className="relative w-64 h-80"
+              animate={{ rotateY: [0, 360] }} 
+              transition={{ duration: 25, repeat: Infinity, ease: "linear", delay: 0.5 }}
+              className="relative w-50 h-80"
               style={{ transformStyle: "preserve-3d" }}
             >
               {carouselCards.map((card, index) => {
-                // Space the 6 cards evenly (60 degrees apart)
                 const rotateY = index * 60;
                 return (
                   <div
                     key={index}
                     className={`absolute inset-0 flex flex-col items-center justify-center rounded-3xl border border-white/20 bg-black/40 backdrop-blur-sm bg-gradient-to-br ${card.gradient} shadow-[0_0_30px_rgba(0,0,0,0.5)] p-6 text-center`}
                     style={{
-                      // rotateY angles the card, translateZ pushes it outward into a cylinder shape
-                      transform: `rotateY(${rotateY}deg) translateZ(280px)`,
+                      // 1. Anchors the tilt to the bottom center (the "stem" of the bouquet)
+                      transformOrigin: "bottom center",
+                      // 2. rotateY creates the circle
+                      // 3. translateZ pushes them outward (reduced slightly to 240px for better overlapping)
+                      // 4. rotateX(15deg) flares them out like a flower
+                      // 5. rotateZ(-8deg) gives that slanted playing-card twist
+                      transform: `rotateY(${rotateY}deg) translateZ(300px) rotateX(10deg) rotateZ(7deg)`,
                     }}
                   >
                     <span className="text-6xl mb-6 drop-shadow-md">{card.icon}</span>
@@ -190,17 +194,17 @@ export default function Home() {
           <SpotlightCard>
             <div className="flex flex-col md:flex-row justify-between mb-4">
               <div>
-                <h3 className="text-2xl font-bold text-white">Software Developer [cite: 24]</h3>
-                <p className="text-xl text-amber-400 font-medium">BrightByDesign [cite: 25]</p>
+                <h3 className="text-2xl font-bold text-white">Software Developer</h3>
+                <p className="text-xl text-amber-400 font-medium">BrightByDesign</p>
               </div>
               <div className="text-gray-400 mt-2 md:mt-0 md:text-right">
-                <p>October 15, 2025 - Current [cite: 26]</p>
-                <p>Brussels, Belgium [cite: 25]</p>
+                <p>October 15, 2025 - Current </p>
+                <p>Brussels, Belgium </p>
               </div>
             </div>
             <ul className="list-disc list-inside text-gray-300 space-y-2">
-              <li>Worked with Belgian colleagues to develop an Al-driven web application[cite: 27].</li>
-              <li>Worked with AI/ML, Deep Learning, Next.js and other Cloud Services[cite: 28].</li>
+              <li>Worked with Belgian colleagues to develop an Al-driven web application.</li>
+              <li>Worked with AI/ML, Deep Learning, Next.js and other Cloud Services.</li>
             </ul>
           </SpotlightCard>
 
@@ -208,17 +212,17 @@ export default function Home() {
           <SpotlightCard>
             <div className="flex flex-col md:flex-row justify-between mb-4">
               <div>
-                <h3 className="text-2xl font-bold text-white">Full-Stack Developer [cite: 29]</h3>
-                <p className="text-xl text-amber-400 font-medium">Halara by VIFR Tech [cite: 30]</p>
+                <h3 className="text-2xl font-bold text-white">Full-Stack Developer </h3>
+                <p className="text-xl text-amber-400 font-medium">Halara by VIFR Tech </p>
               </div>
               <div className="text-gray-400 mt-2 md:mt-0 md:text-right">
-                <p>June 20, 2023 - December 10, 2023 [cite: 31]</p>
-                <p>Chennai, India [cite: 30]</p>
+                <p>June 20, 2023 - December 10, 2023</p>
+                <p>Chennai, India </p>
               </div>
             </div>
             <ul className="list-disc list-inside text-gray-300 space-y-2">
-              <li>A VR product to help children with ASD(Autism Spectrum Disorder) with ReactJS and Firebase[cite: 32].</li>
-              <li>Managed real-time device communication, API integration, and embedded multi-page functionality[cite: 33].</li>
+              <li>A VR product to help children with ASD(Autism Spectrum Disorder) with ReactJS and Firebase.</li>
+              <li>Managed real-time device communication, API integration, and embedded multi-page functionality.</li>
             </ul>
           </SpotlightCard>
         </div>
@@ -246,7 +250,7 @@ export default function Home() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           
           <SpotlightCard>
-            <h3 className="text-2xl font-bold mb-6 text-white border-b border-white/10 pb-4">Programming [cite: 19]</h3>
+            <h3 className="text-2xl font-bold mb-6 text-white border-b border-white/10 pb-4">Programming </h3>
             <div className="flex flex-wrap gap-2">
               {["JAVA", "C", "C++", "Python", "TypeScript", "OOPS"].map((skill) => (
                 <span key={skill} className="bg-white/10 backdrop-blur-sm border border-white/5 text-pink-300 text-xs px-3 py-1 rounded-full shadow-sm">
@@ -257,7 +261,7 @@ export default function Home() {
           </SpotlightCard>
 
           <SpotlightCard>
-            <h3 className="text-2xl font-bold mb-6 text-white border-b border-white/10 pb-4">Libraries & Tools [cite: 20]</h3>
+            <h3 className="text-2xl font-bold mb-6 text-white border-b border-white/10 pb-4">Libraries & Tools</h3>
             <div className="flex flex-wrap gap-2">
               {["NextJS", "ReactJS", "NodeJS", "Django", "Docker", "Kubernetes"].map((skill) => (
                 <span key={skill} className="bg-white/10 backdrop-blur-sm border border-white/5 text-pink-300 text-xs px-3 py-1 rounded-full shadow-sm">
@@ -268,7 +272,7 @@ export default function Home() {
           </SpotlightCard>
 
           <SpotlightCard>
-            <h3 className="text-2xl font-bold mb-6 text-white border-b border-white/10 pb-4">Cloud & DBs [cite: 21]</h3>
+            <h3 className="text-2xl font-bold mb-6 text-white border-b border-white/10 pb-4">Cloud & DBs</h3>
             <div className="flex flex-wrap gap-2">
               {["AWS Cloud", "Firebase", "MongoDB", "PostgreSQL", "MySQL"].map((skill) => (
                 <span key={skill} className="bg-white/10 backdrop-blur-sm border border-white/5 text-pink-300 text-xs px-3 py-1 rounded-full shadow-sm">
@@ -317,8 +321,8 @@ export default function Home() {
             <h3 className="text-2xl font-bold mb-4 text-white">PayGuard Plus</h3>
             <p className="text-gray-400 mb-6 flex-grow">An ML-based fraud detection system for online payments, using feature-engineered datasets to identify risks and send alerts.</p> {/*  */}
             <div className="flex flex-wrap gap-2">
-              <span className="bg-white/10 backdrop-blur-sm border border-white/5 text-cyan-300 text-xs px-3 py-1 rounded-full shadow-sm">TensorFlow</span> {/* [cite: 43] */}
-              <span className="bg-white/10 backdrop-blur-sm border border-white/5 text-cyan-300 text-xs px-3 py-1 rounded-full shadow-sm">Flask</span> {/* [cite: 43] */}
+              <span className="bg-white/10 backdrop-blur-sm border border-white/5 text-cyan-300 text-xs px-3 py-1 rounded-full shadow-sm">TensorFlow</span> 
+              <span className="bg-white/10 backdrop-blur-sm border border-white/5 text-cyan-300 text-xs px-3 py-1 rounded-full shadow-sm">Flask</span> 
             </div>
           </SpotlightCard>
           

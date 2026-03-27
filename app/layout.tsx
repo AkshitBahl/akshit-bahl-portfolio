@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -30,7 +31,7 @@ export default function RootLayout({
           playsInline
           className="fixed inset-0 w-full h-full object-cover z-[-2] opacity-60"
         >
-          <source src="/MyVideo.mp4" type="video/mp4" />
+          <source src="/bg-video.mp4" type="video/mp4" />
           {/* Fallback text if the browser doesn't support video */}
           Your browser does not support the video tag.
         </video>
@@ -45,6 +46,9 @@ export default function RootLayout({
         <div className="pt-20 min-h-screen text-white relative z-0">
           {children}
         </div>
+
+
+        <Footer />
       </body>
     </html>
   );
