@@ -13,18 +13,18 @@ export default function Navbar() {
   const navLinks = [
     { name: "Home", path: "/" },
     { name: "About", path: "/about" },
-    { name: "Experience", path: "/experience" },
     { name: "Projects", path: "/projects" },
+    { name: "Experience", path: "/experience" },
     { name: "Skills", path: "/skills" },
-    { name: "Achievements", path: "/achievements" },
     { name: "Languages", path: "/languages" },
-    { name: "Contact", path: "/contact" },
+    { name: "Achievements", path: "/achievements" },
+    { name: "Contact", path: "/contact" }
   ];
 
   const toggleMenu = () => setIsOpen(!isOpen);
 
   return (
-    <nav className="fixed top-0 w-full z-50 bg-black/70 backdrop-blur-md border-b border-gray-800 transition-all duration-300">
+    <nav className="fixed top-0 w-full z-50 bg-black/40 backdrop-blur-md border-b border-gray-800 transition-all duration-300">
       <div className="max-w-7xl mx-auto px-6 md:px-12 h-20 flex items-center justify-between">
         
         {/* Logo */}

@@ -61,7 +61,7 @@ export default function Skills() {
                 scale: 1.02,
                 boxShadow: "0px 15px 25px rgba(236, 72, 153, 0.15)" // Subtle pink glow
               }}
-              className="bg-gray-900 border border-gray-800 rounded-2xl p-8 shadow-lg transition-colors hover:border-pink-500/50"
+              className="bg-black/10 backdrop-blur-sm border border-gray-800 rounded-2xl p-8 shadow-lg transition-colors hover:border-pink-500/50"
             >
               <h2 className="text-2xl font-bold mb-6 text-white border-b border-gray-700 pb-4">
                 {category.title}
@@ -71,7 +71,7 @@ export default function Skills() {
                 {category.skills.map((skill, i) => (
                   <span 
                     key={i} 
-                    className="bg-gray-800 text-pink-300 text-sm md:text-base font-medium px-4 py-2 rounded-lg hover:bg-pink-900 hover:text-white transition-colors cursor-default"
+                    className="bg-white/10 backdrop-blur-sm border border-white/5 text-pink-300 text-sm md:text-base font-medium px-4 py-2 rounded-lg hover:bg-pink-900 hover:text-white transition-colors cursor-default"
                   >
                     {skill}
                   </span>

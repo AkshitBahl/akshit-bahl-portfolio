@@ -41,11 +41,11 @@ export default function About() {
 
         <div className="space-y-8 text-lg md:text-2xl leading-relaxed text-gray-300 font-light">
           <motion.p variants={itemVariants}>
-            Hello! I am Akshit Bahl, a Software Developer currently pursuing my MSc. in Applied Computer Science at Vrije Universiteit Brussels[cite: 1, 4, 13, 24].
+            Hello! I am Akshit Bahl, a Software Developer currently pursuing my MSc. in Applied Computer Science at Vrije Universiteit Brussels.
           </motion.p>
           
           <motion.p variants={itemVariants}>
-            My journey bridges academia and industry. I am currently working at BrightByDesign in Brussels, where I focus on developing AI-driven web applications and integrating complex APIs using technologies like Next.js and Machine Learning[cite: 25, 27, 28].
+            My journey bridges academia and industry. I am currently working at BrightByDesign in Brussels, where I focus on developing AI-driven web applications and integrating complex APIs using technologies like Next.js and Machine Learning.
           </motion.p>
           
           <motion.p variants={itemVariants}>

@@ -59,7 +59,7 @@ export default function Achievements() {
                 key={index}
                 variants={cardVariants}
                 whileHover={{ x: 10, backgroundColor: "rgba(31, 41, 55, 1)" }}
-                className="bg-gray-900 border-l-4 border-yellow-500 rounded-r-2xl p-6 shadow-lg transition-all cursor-default"
+                className="bg-black/10 backdrop-blur-sm border-l-4 border-yellow-500 rounded-r-2xl p-6 shadow-lg transition-all cursor-default"
               >
                 <h3 className="text-xl font-bold text-white">{cert.title}</h3>
                 <p className="text-gray-400 mt-2">{cert.issuer}</p>
@@ -77,7 +77,7 @@ export default function Achievements() {
                 key={index}
                 variants={cardVariants}
                 whileHover={{ x: 10, backgroundColor: "rgba(31, 41, 55, 1)" }}
-                className="bg-gray-900 border-l-4 border-yellow-500 rounded-r-2xl p-6 shadow-lg transition-all cursor-default"
+                className="bg-black/10 backdrop-blur-sm border-l-4 border-yellow-500 rounded-r-2xl p-6 shadow-lg transition-all cursor-default"
               >
                 <h3 className="text-xl font-bold text-white flex items-center gap-2">
                   <FaMedal className="text-yellow-400 text-sm" /> {achieve.title}

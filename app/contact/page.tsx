@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, Variants} from "framer-motion";
+import { motion, Variants } from "framer-motion";
 import { FaEnvelope, FaPhoneAlt, FaMapMarkerAlt, FaPaperPlane } from "react-icons/fa";
 
 export default function Contact() {
@@ -27,7 +27,8 @@ export default function Contact() {
         </motion.h1>
 
         <motion.div 
-          className="grid grid-cols-1 md:grid-cols-2 gap-12 bg-gray-900 border border-gray-800 rounded-3xl p-8 md:p-12 shadow-2xl"
+          // UPDATED: Glassmorphism container classes applied here
+          className="grid grid-cols-1 md:grid-cols-2 gap-12 bg-black/10 backdrop-blur-sm border border-white/10 rounded-3xl p-8 md:p-12 shadow-2xl"
           variants={containerVariants}
           initial="hidden"
           animate="visible"
@@ -35,29 +36,30 @@ export default function Contact() {
           {/* Contact Information Side */}
           <div className="space-y-8 flex flex-col justify-center">
             <motion.h2 variants={itemVariants} className="text-3xl font-bold text-white mb-4">
-              Let's Connect
+              Let us Connect
             </motion.h2>
             <motion.p variants={itemVariants} className="text-gray-400 leading-relaxed">
-              Whether you have a question, a project idea, or just want to say hi, my inbox is always open. I'll try my best to get back to you!
+              Whether you have a question, a project idea, or just want to say hi, my inbox is always open. I will try my best to get back to you!
             </motion.p>
             
             <div className="space-y-6 mt-8">
               <motion.div variants={itemVariants} className="flex items-center gap-4 text-gray-300 hover:text-rose-400 transition-colors">
-                <div className="w-12 h-12 bg-gray-800 rounded-full flex items-center justify-center text-rose-500">
+                {/* UPDATED: Glassy icon circles */}
+                <div className="w-12 h-12 bg-white/5 backdrop-blur-sm border border-white/10 rounded-full flex items-center justify-center text-rose-500">
                   <FaEnvelope className="text-xl" />
                 </div>
-                <span className="text-lg font-medium">akshitbahl.ab@gmail.com</span> {/*  */}
+                <span className="text-lg font-medium">akshitbahl.ab@gmail.com</span> {/* [cite: 2] */}
               </motion.div>
 
               <motion.div variants={itemVariants} className="flex items-center gap-4 text-gray-300 hover:text-rose-400 transition-colors">
-                <div className="w-12 h-12 bg-gray-800 rounded-full flex items-center justify-center text-rose-500">
+                <div className="w-12 h-12 bg-white/5 backdrop-blur-sm border border-white/10 rounded-full flex items-center justify-center text-rose-500">
                   <FaPhoneAlt className="text-xl" />
                 </div>
-                <span className="text-lg font-medium">+32 465494625</span> {/*  */}
+                <span className="text-lg font-medium">+32 465494625</span> {/* [cite: 2] */}
               </motion.div>
 
               <motion.div variants={itemVariants} className="flex items-center gap-4 text-gray-300 hover:text-rose-400 transition-colors">
-                <div className="w-12 h-12 bg-gray-800 rounded-full flex items-center justify-center text-rose-500">
+                <div className="w-12 h-12 bg-white/5 backdrop-blur-sm border border-white/10 rounded-full flex items-center justify-center text-rose-500">
                   <FaMapMarkerAlt className="text-xl" />
                 </div>
                 <span className="text-lg font-medium">Brussels, Belgium</span> {/* [cite: 13] */}
@@ -68,12 +70,10 @@ export default function Contact() {
           {/* Contact Form Side */}
           <motion.form 
             variants={itemVariants}
-            // FormSubmit Endpoint: Requires you to click a verification link sent to your email on the very first submission
             action="https://formsubmit.co/akshitbahl.ab@gmail.com" 
             method="POST"
             className="flex flex-col gap-6"
           >
-            {/* FormSubmit Configuration (Hidden fields) */}
             <input type="hidden" name="_subject" value="New Contact Form Submission from Portfolio!" />
             <input type="hidden" name="_captcha" value="false" />
             <input type="hidden" name="_template" value="table" />
@@ -85,7 +85,8 @@ export default function Contact() {
                 name="name" 
                 id="name" 
                 required 
-                className="bg-gray-800 border border-gray-700 text-white text-sm rounded-xl focus:ring-rose-500 focus:border-rose-500 block w-full p-4 transition-colors" 
+                // UPDATED: Glassy input fields
+                className="bg-white/5 backdrop-blur-sm border border-white/10 text-white text-sm rounded-xl focus:ring-rose-500 focus:border-rose-500 focus:bg-black/40 block w-full p-4 transition-all outline-none" 
                 placeholder="John Doe" 
               />
             </div>
@@ -97,7 +98,7 @@ export default function Contact() {
                 name="email" 
                 id="email" 
                 required 
-                className="bg-gray-800 border border-gray-700 text-white text-sm rounded-xl focus:ring-rose-500 focus:border-rose-500 block w-full p-4 transition-colors" 
+                className="bg-white/5 backdrop-blur-sm border border-white/10 text-white text-sm rounded-xl focus:ring-rose-500 focus:border-rose-500 focus:bg-black/40 block w-full p-4 transition-all outline-none" 
                 placeholder="john@example.com" 
               />
             </div>
@@ -109,7 +110,7 @@ export default function Contact() {
                 id="message" 
                 rows={5} 
                 required 
-                className="bg-gray-800 border border-gray-700 text-white text-sm rounded-xl focus:ring-rose-500 focus:border-rose-500 block w-full p-4 transition-colors resize-none" 
+                className="bg-white/5 backdrop-blur-sm border border-white/10 text-white text-sm rounded-xl focus:ring-rose-500 focus:border-rose-500 focus:bg-black/40 block w-full p-4 transition-all resize-none outline-none" 
                 placeholder="How can I help you?" 
               />
             </div>
@@ -118,7 +119,7 @@ export default function Contact() {
               type="submit"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              className="mt-4 flex items-center justify-center gap-2 w-full text-white bg-gradient-to-r from-red-500 to-rose-600 hover:from-red-600 hover:to-rose-700 font-bold rounded-xl text-lg px-5 py-4 text-center transition-all shadow-lg shadow-rose-500/30"
+              className="mt-4 flex items-center justify-center gap-2 w-full text-white bg-gradient-to-r from-red-500 to-rose-600 hover:from-red-600 hover:to-rose-700 font-bold rounded-xl text-lg px-5 py-4 text-center transition-all shadow-lg shadow-rose-500/30 border border-rose-400/20"
             >
               <FaPaperPlane /> Send Message
             </motion.button>

@@ -23,20 +23,20 @@ export default function Projects() {
       linkText: "View Source"
     },
     {
+      title: "Tripperoma-AI",
+      description: "An intelligent travel planning system that generates personalized itineraries using user constraints. It uses ML to model behavior and a scalable full-stack architecture to adapt plans dynamically.",
+      tech: ["Machine Learning", "Full-Stack", "APIs"],
+      link: "https://github.com/AkshitBahl/tripperoma-ai-soft-skills",
+      icon: <FaExternalLinkAlt className="text-xl" />,
+      linkText: "View Source"
+    },
+    {
       title: "GUDIYA",
       description: "A Single Page Application built to help parents raise and educate toddlers using curated online resources, with a dedicated backend and database.",
       tech: ["ReactJS", "NodeJS", "MongoDB"],
       link: "https://github.com/AkshitBahl/GUDIYA-AnOnlineToddlerHelp",
       icon: <FaGithub className="text-xl" />,
       linkText: "View Source"
-    },
-    {
-      title: "Tripperoma-AI",
-      description: "An intelligent travel planning system that generates personalized itineraries using user constraints. It uses ML to model behavior and a scalable full-stack architecture to adapt plans dynamically.",
-      tech: ["Machine Learning", "Full-Stack", "APIs"],
-      link: "https://github.com/AkshitBahl/tripperoma-ai-soft-skills",
-      icon: <FaExternalLinkAlt className="text-xl" />,
-      linkText: "Live Demo"
     },
     {
       title: "IoT Collision Detection System",
@@ -93,7 +93,8 @@ export default function Projects() {
                 scale: 1.03,
                 boxShadow: "0px 20px 30px rgba(0, 255, 255, 0.15)"
               }}
-              className="bg-gray-900 border border-gray-800 rounded-2xl p-8 flex flex-col h-full shadow-lg transition-colors hover:border-blue-500/50"
+              // UPDATED: Glassmorphism container classes applied here
+              className="relative overflow-hidden bg-black/10 backdrop-blur-sm border border-white/10 rounded-2xl p-8 flex flex-col h-full shadow-xl transition-all duration-300 hover:border-white/20 hover:bg-black/50"
             >
               <h2 className="text-2xl font-bold mb-4 text-white">{project.title}</h2>
               <p className="text-gray-400 mb-6 flex-grow leading-relaxed">
@@ -102,7 +103,8 @@ export default function Projects() {
               
               <div className="flex flex-wrap gap-2 mb-8">
                 {project.tech.map((tech, i) => (
-                  <span key={i} className="bg-gray-800 text-blue-300 text-xs font-semibold px-3 py-1 rounded-full">
+                  // UPDATED: Glassmorphism pill classes applied here
+                  <span key={i} className="bg-white/10 backdrop-blur-sm border border-white/5 text-cyan-300 text-xs px-3 py-1 rounded-full shadow-sm">
                     {tech}
                   </span>
                 ))}

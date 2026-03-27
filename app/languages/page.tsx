@@ -35,7 +35,7 @@ export default function Languages() {
         </motion.h1>
 
         <motion.div 
-          className="bg-gray-900 border border-gray-800 rounded-3xl p-8 md:p-12 shadow-2xl"
+          className="bg-black/10 backdrop-blur-sm border border-gray-800 rounded-3xl p-8 md:p-12 shadow-2xl"
           variants={containerVariants}
           initial="hidden"
           animate="visible"

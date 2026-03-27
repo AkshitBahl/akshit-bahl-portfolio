@@ -6,15 +6,6 @@ import { FaBriefcase, FaCalendarAlt, FaMapMarkerAlt } from "react-icons/fa";
 export default function Experience() {
   const experiences = [
     {
-      role: "Technical Head",
-      company: "Vicuna Kouture",
-      location: "", // Add your location here if needed
-      date: "", // Add your timeline here if needed
-      responsibilities: [
-        "Worked with AI and AR based tech to build and integrate advanced digital experiences."
-      ]
-    },
-    {
       role: "Software Developer",
       company: "BrightByDesign",
       location: "Brussels, Belgium",
@@ -42,6 +33,15 @@ export default function Experience() {
       responsibilities: [
         "Built legalized solutions for court cases running offline.",
         "Worked to set up a reliable Database and integrate APIs into their website."
+      ]
+    },
+    {
+      role: "Technical Head",
+      company: "Vicuna Kouture",
+      location: "", // Add your location here if needed
+      date: "", // Add your timeline here if needed
+      responsibilities: [
+        "Worked with AI and AR based tech to build and integrate advanced digital experiences."
       ]
     }
   ];
@@ -83,7 +83,7 @@ export default function Experience() {
                 scale: 1.02,
                 boxShadow: "0px 15px 25px rgba(245, 158, 11, 0.15)"
               }}
-              className="bg-gray-900 border border-gray-800 rounded-2xl p-8 shadow-lg transition-colors hover:border-amber-500/50"
+              className="bg-black/10 backdrop-blur-sm border border-gray-800 rounded-2xl p-8 shadow-lg transition-colors hover:border-amber-500/50"
             >
               <div className="flex flex-col md:flex-row md:justify-between md:items-start mb-6 border-b border-gray-700 pb-6">
                 <div>
