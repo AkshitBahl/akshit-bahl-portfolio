@@ -1,9 +1,13 @@
 "use client";
 
-import { motion, Variants } from "framer-motion";
+import { motion } from "framer-motion";
+import SplitText from "../../components/motion/SplitText";
+import TiltCard from "../../components/motion/TiltCard";
+import TagSphere from "../../components/motion/TagSphere";
+import Parallax from "../../components/motion/Parallax";
+import { Reveal } from "../../components/motion/Reveal";
 
 export default function Skills() {
-  // Extracting and categorizing skills from your CV
   const skillCategories = [
     {
       title: "Programming Languages",
@@ -23,63 +27,50 @@ export default function Skills() {
     }
   ];
 
-  const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { staggerChildren: 0.2 } }
-  };
-
-  const cardVariants: Variants = {
-    hidden: { opacity: 0, y: 50 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
-  };
+  const allSkills = Array.from(new Set(skillCategories.flatMap((c) => c.skills)));
 
   return (
-    <main className="min-h-screen text-white py-24 px-8 md:px-24">
-      <div className="max-w-6xl mx-auto">
-        <motion.h1 
-          className="text-5xl md:text-6xl font-extrabold mb-16 text-center text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500 drop-shadow-lg"
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          Technical Skills
-        </motion.h1>
+    <main className="min-h-screen px-8 py-24 text-white md:px-24">
+      <div className="mx-auto max-w-6xl">
+        <SplitText
+          text="Technical Skills"
+          gradient="#c084fc, #ec4899"
+          className="mb-8 text-center text-5xl font-extrabold drop-shadow-lg md:text-6xl"
+        />
 
-        <motion.div 
-          className="grid grid-cols-1 md:grid-cols-2 gap-8"
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-        >
+        {/* Rotating 3D cloud of every skill */}
+        <Reveal from="zoom" className="mb-20">
+          <TagSphere tags={allSkills} />
+          <p className="mt-2 text-center text-sm text-gray-500">Move your cursor over the sphere to spin it.</p>
+        </Reveal>
+
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
           {skillCategories.map((category, index) => (
-            <motion.div
-              key={index}
-              variants={cardVariants}
-              // Hover effect for the "flying/floating" block
-              whileHover={{ 
-                y: -10, 
-                scale: 1.02,
-                boxShadow: "0px 15px 25px rgba(236, 72, 153, 0.15)" // Subtle pink glow
-              }}
-              className="bg-black/10 backdrop-blur-sm border border-gray-800 rounded-2xl p-8 shadow-lg transition-colors hover:border-pink-500/50"
-            >
-              <h2 className="text-2xl font-bold mb-6 text-white border-b border-gray-700 pb-4">
-                {category.title}
-              </h2>
-              
-              <div className="flex flex-wrap gap-3">
-                {category.skills.map((skill, i) => (
-                  <span 
-                    key={i} 
-                    className="bg-white/10 backdrop-blur-sm border border-white/5 text-pink-300 text-sm md:text-base font-medium px-4 py-2 rounded-lg hover:bg-pink-900 hover:text-white transition-colors cursor-default"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
+            <Parallax key={index} distance={index % 2 ? 70 : 20} className="h-full">
+              <Reveal from={index % 2 ? "right" : "left"} delay={(index % 2) * 0.1} className="h-full">
+                <TiltCard glow="rgba(236,72,153,0.18)">
+                  <h2 className="mb-6 border-b border-gray-700 pb-4 text-2xl font-bold text-white">{category.title}</h2>
+
+                  <div className="flex flex-wrap gap-3">
+                    {category.skills.map((skill, i) => (
+                      <motion.span
+                        key={i}
+                        initial={{ opacity: 0, scale: 0.4, rotateX: -90 }}
+                        whileInView={{ opacity: 1, scale: 1, rotateX: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ type: "spring", stiffness: 240, damping: 16, delay: 0.2 + i * 0.04 }}
+                        whileHover={{ y: -4, scale: 1.08 }}
+                        className="cursor-default rounded-lg border border-white/5 bg-white/10 px-4 py-2 text-sm font-medium text-pink-300 backdrop-blur-sm transition-colors hover:bg-pink-900 hover:text-white md:text-base"
+                      >
+                        {skill}
+                      </motion.span>
+                    ))}
+                  </div>
+                </TiltCard>
+              </Reveal>
+            </Parallax>
           ))}
-        </motion.div>
+        </div>
       </div>
     </main>
   );

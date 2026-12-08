@@ -1,8 +1,16 @@
 "use client";
 
-import { motion, Variants } from "framer-motion";
-import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
 import Link from "next/link";
+import { motion } from "framer-motion";
+import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
+import SplitText from "../../components/motion/SplitText";
+import TiltCard from "../../components/motion/TiltCard";
+import Parallax from "../../components/motion/Parallax";
+import { Reveal } from "../../components/motion/Reveal";
+import { useIsDesktop } from "../../components/motion/hooks";
+
+// Middle column drifts against the outer two for a staggered, layered grid.
+const COLUMN_DRIFT = [0, 90, 30];
 
 export default function Projects() {
   const projects = [
@@ -56,67 +64,66 @@ export default function Projects() {
     }
   ];
 
-  const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { staggerChildren: 0.2 } }
-  };
-
-  const cardVariants: Variants = {
-    hidden: { opacity: 0, y: 50 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
-  };
+  const desktop = useIsDesktop();
 
   return (
-    <main className="min-h-screen text-white py-24 px-8 md:px-24">
-      <div className="max-w-6xl mx-auto">
-        <motion.h1 
-          className="text-5xl md:text-6xl font-extrabold mb-16 text-center text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400 drop-shadow-lg"
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          My Projects
-        </motion.h1>
+    <main className="min-h-screen px-8 py-24 text-white md:px-24">
+      <div className="mx-auto max-w-6xl">
+        <SplitText
+          text="My Projects"
+          gradient="#60a5fa, #34d399"
+          className="mb-16 text-center text-5xl font-extrabold drop-shadow-lg md:text-6xl"
+        />
 
-        <motion.div 
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-        >
+        <div className="grid grid-cols-1 gap-8 pb-24 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((project, index) => (
-            <motion.div
-              key={index}
-              variants={cardVariants}
-              whileHover={{ 
-                y: -15, 
-                scale: 1.03,
-                boxShadow: "0px 20px 30px rgba(0, 255, 255, 0.15)"
-              }}
-              // UPDATED: Glassmorphism container classes applied here
-              className="relative overflow-hidden bg-black/10 backdrop-blur-sm border border-white/10 rounded-2xl p-8 flex flex-col h-full shadow-xl transition-all duration-300 hover:border-white/20 hover:bg-black/50"
-            >
-              <h2 className="text-2xl font-bold mb-4 text-white">{project.title}</h2>
-              <p className="text-gray-400 mb-6 flex-grow leading-relaxed">
-                {project.description}
-              </p>
-              
-              <div className="flex flex-wrap gap-2 mb-8">
-                {project.tech.map((tech, i) => (
-                  // UPDATED: Glassmorphism pill classes applied here
-                  <span key={i} className="bg-white/10 backdrop-blur-sm border border-white/5 text-cyan-300 text-xs px-3 py-1 rounded-full shadow-sm">
-                    {tech}
-                  </span>
-                ))}
-              </div>
+            <Parallax key={index} distance={desktop ? COLUMN_DRIFT[index % 3] : 0} className="h-full">
+              <Reveal from={index % 2 ? "flip" : "flipX"} delay={(index % 3) * 0.12} className="h-full">
+                <TiltCard glow="rgba(34,211,238,0.18)">
+                  <motion.span
+                    aria-hidden
+                    className="absolute right-6 top-6 text-5xl font-black text-white/5"
+                    initial={{ opacity: 0, scale: 2 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.8, delay: 0.3 }}
+                  >
+                    {String(index + 1).padStart(2, "0")}
+                  </motion.span>
+                  <h2 className="mb-4 text-2xl font-bold text-white">{project.title}</h2>
+                  <p className="mb-6 flex-grow leading-relaxed text-gray-400">{project.description}</p>
 
-              <Link href={project.link} target="_blank" className="mt-auto inline-flex items-center gap-2 text-gray-300 hover:text-white transition-colors w-max">
-                {project.icon}
-                <span className="font-medium">{project.linkText}</span>
-              </Link>
-            </motion.div>
+                  <div className="mb-8 flex flex-wrap gap-2">
+                    {project.tech.map((tech, i) => (
+                      <motion.span
+                        key={i}
+                        initial={{ opacity: 0, y: 10, scale: 0.8 }}
+                        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: 0.25 + i * 0.05, type: "spring", stiffness: 260, damping: 18 }}
+                        className="rounded-full border border-white/5 bg-white/10 px-3 py-1 text-xs text-cyan-300 shadow-sm backdrop-blur-sm"
+                      >
+                        {tech}
+                      </motion.span>
+                    ))}
+                  </div>
+
+                  <Link
+                    href={project.link}
+                    target="_blank"
+                    className="group/link mt-auto inline-flex w-max items-center gap-2 text-gray-300 transition-colors hover:text-white"
+                  >
+                    <span className="transition-transform duration-300 group-hover/link:-rotate-12 group-hover/link:scale-125">
+                      {project.icon}
+                    </span>
+                    <span className="font-medium">{project.linkText}</span>
+                    <span className="translate-x-[-4px] opacity-0 transition-all duration-300 group-hover/link:translate-x-0 group-hover/link:opacity-100">→</span>
+                  </Link>
+                </TiltCard>
+              </Reveal>
+            </Parallax>
           ))}
-        </motion.div>
+        </div>
       </div>
     </main>
   );

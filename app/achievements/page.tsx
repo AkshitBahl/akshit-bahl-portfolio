@@ -1,7 +1,23 @@
 "use client";
 
-import { motion, Variants } from "framer-motion";
+import { motion } from "framer-motion";
 import { FaTrophy, FaCertificate, FaMedal } from "react-icons/fa";
+import SplitText from "../../components/motion/SplitText";
+import Parallax from "../../components/motion/Parallax";
+import { RevealItem, Stagger } from "../../components/motion/Reveal";
+
+const card =
+  "group relative overflow-hidden rounded-r-2xl border-l-4 border-yellow-500 bg-black/10 p-6 shadow-lg backdrop-blur-sm transition-all duration-300 cursor-default hover:translate-x-2 hover:bg-gray-800 hover:shadow-[0_15px_40px_-10px_rgba(234,179,8,0.35)]";
+
+/** Diagonal light that sweeps across a card on hover. */
+function Shine() {
+  return (
+    <span
+      aria-hidden
+      className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-yellow-200/15 to-transparent opacity-0 transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100"
+    />
+  );
+}
 
 export default function Achievements() {
   const certifications = [
@@ -21,72 +37,77 @@ export default function Achievements() {
     }
   ];
 
-  const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { staggerChildren: 0.2 } }
-  };
-
-  const cardVariants: Variants = {
-    hidden: { opacity: 0, y: 50 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
-  };
-
   return (
-    <main className="min-h-screen text-white py-24 px-8 md:px-24">
-      <div className="max-w-5xl mx-auto">
-        <motion.h1 
-          className="text-5xl md:text-6xl font-extrabold mb-16 text-center text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-yellow-600 drop-shadow-lg"
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          Achievements & Certifications
-        </motion.h1>
+    <main className="min-h-screen px-8 py-24 text-white md:px-24">
+      <div className="mx-auto max-w-5xl">
+        <SplitText
+          text="Achievements & Certifications"
+          gradient="#facc15, #ca8a04"
+          className="mb-16 text-center text-5xl font-extrabold drop-shadow-lg md:text-6xl"
+          stagger={0.025}
+        />
 
-        <motion.div 
-          className="grid grid-cols-1 md:grid-cols-2 gap-12"
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-        >
+        {/* Floating trophy */}
+        <Parallax distance={50} className="mb-16 flex justify-center">
+          <motion.div
+            initial={{ rotateY: -540, scale: 0, opacity: 0 }}
+            animate={{ rotateY: 0, scale: 1, opacity: 1 }}
+            transition={{ type: "spring", stiffness: 40, damping: 12, delay: 0.4 }}
+            style={{ transformPerspective: 800 }}
+          >
+            <motion.div
+              animate={{ y: [0, -14, 0], rotateZ: [-3, 3, -3] }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+              className="text-7xl text-yellow-400 drop-shadow-[0_0_30px_rgba(234,179,8,0.6)]"
+            >
+              <FaTrophy />
+            </motion.div>
+          </motion.div>
+        </Parallax>
+
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-2">
           {/* Certifications Section */}
-          <div className="space-y-6">
-            <h2 className="text-3xl font-bold mb-6 text-gray-200 flex items-center gap-3">
-              <FaCertificate className="text-yellow-500" /> Certifications
-            </h2>
-            {certifications.map((cert, index) => (
-              <motion.div
-                key={index}
-                variants={cardVariants}
-                whileHover={{ x: 10, backgroundColor: "rgba(31, 41, 55, 1)" }}
-                className="bg-black/10 backdrop-blur-sm border-l-4 border-yellow-500 rounded-r-2xl p-6 shadow-lg transition-all cursor-default"
-              >
-                <h3 className="text-xl font-bold text-white">{cert.title}</h3>
-                <p className="text-gray-400 mt-2">{cert.issuer}</p>
-              </motion.div>
-            ))}
-          </div>
+          <Parallax distance={20}>
+            <Stagger className="space-y-6" stagger={0.15} delay={0.3}>
+              <RevealItem from="down">
+                <h2 className="mb-6 flex items-center gap-3 text-3xl font-bold text-gray-200">
+                  <FaCertificate className="animate-[spin_8s_linear_infinite] text-yellow-500" /> Certifications
+                </h2>
+              </RevealItem>
+              {certifications.map((cert, index) => (
+                <RevealItem key={index} from="left">
+                  <div className={card}>
+                    <Shine />
+                    <h3 className="text-xl font-bold text-white">{cert.title}</h3>
+                    <p className="mt-2 text-gray-400">{cert.issuer}</p>
+                  </div>
+                </RevealItem>
+              ))}
+            </Stagger>
+          </Parallax>
 
           {/* Achievements Section */}
-          <div className="space-y-6">
-            <h2 className="text-3xl font-bold mb-6 text-gray-200 flex items-center gap-3">
-              <FaTrophy className="text-yellow-500" /> Awards
-            </h2>
-            {achievements.map((achieve, index) => (
-              <motion.div
-                key={index}
-                variants={cardVariants}
-                whileHover={{ x: 10, backgroundColor: "rgba(31, 41, 55, 1)" }}
-                className="bg-black/10 backdrop-blur-sm border-l-4 border-yellow-500 rounded-r-2xl p-6 shadow-lg transition-all cursor-default"
-              >
-                <h3 className="text-xl font-bold text-white flex items-center gap-2">
-                  <FaMedal className="text-yellow-400 text-sm" /> {achieve.title}
-                </h3>
-                <p className="text-gray-400 mt-2 leading-relaxed">{achieve.description}</p>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
+          <Parallax distance={70}>
+            <Stagger className="space-y-6" stagger={0.15} delay={0.45}>
+              <RevealItem from="down">
+                <h2 className="mb-6 flex items-center gap-3 text-3xl font-bold text-gray-200">
+                  <FaTrophy className="text-yellow-500" /> Awards
+                </h2>
+              </RevealItem>
+              {achievements.map((achieve, index) => (
+                <RevealItem key={index} from="flip">
+                  <div className={card}>
+                    <Shine />
+                    <h3 className="flex items-center gap-2 text-xl font-bold text-white">
+                      <FaMedal className="text-sm text-yellow-400 transition-transform duration-500 group-hover:rotate-[360deg]" /> {achieve.title}
+                    </h3>
+                    <p className="mt-2 leading-relaxed text-gray-400">{achieve.description}</p>
+                  </div>
+                </RevealItem>
+              ))}
+            </Stagger>
+          </Parallax>
+        </div>
       </div>
     </main>
   );

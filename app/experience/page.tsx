@@ -1,7 +1,12 @@
 "use client";
 
-import { motion, Variants } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { FaBriefcase, FaCalendarAlt, FaMapMarkerAlt } from "react-icons/fa";
+import SplitText from "../../components/motion/SplitText";
+import TiltCard from "../../components/motion/TiltCard";
+import { Reveal } from "../../components/motion/Reveal";
+import { useMotionIntensity } from "../../components/motion/hooks";
 
 export default function Experience() {
   const experiences = [
@@ -46,81 +51,101 @@ export default function Experience() {
     }
   ];
 
-  const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { staggerChildren: 0.3 } }
-  };
-  
-  const cardVariants: Variants = {
-    hidden: { opacity: 0, y: 50 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
-  };
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const k = useMotionIntensity();
+  const { scrollYProgress } = useScroll({ target: timelineRef, offset: ["start 0.7", "end 0.6"] });
+  const drawn = useSpring(scrollYProgress, { stiffness: 90, damping: 25 });
+  const glowY = useTransform(drawn, [0, 1], ["0%", "100%"]);
 
   return (
-    <main className="min-h-screen text-white py-24 px-8 md:px-24">
-      <div className="max-w-4xl mx-auto">
-        <motion.h1 
-          className="text-5xl md:text-6xl font-extrabold mb-16 text-center text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500 drop-shadow-lg"
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          Work Experience
-        </motion.h1>
+    <main className="min-h-screen px-6 py-24 text-white md:px-24">
+      <div className="mx-auto max-w-5xl">
+        <SplitText
+          text="Work Experience"
+          gradient="#fbbf24, #f97316"
+          className="mb-20 text-center text-5xl font-extrabold drop-shadow-lg md:text-6xl"
+        />
 
-        <motion.div 
-          className="flex flex-col gap-8"
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-        >
-          {experiences.map((exp, index) => (
+        <div ref={timelineRef} className="relative">
+          {/* Timeline spine: draws itself as you scroll */}
+          <div aria-hidden className="absolute bottom-0 left-4 top-0 w-[2px] bg-white/10 md:left-1/2 md:-translate-x-1/2" />
+          <motion.div
+            aria-hidden
+            style={{ scaleY: k ? drawn : 1 }}
+            className="absolute bottom-0 left-4 top-0 w-[2px] origin-top bg-gradient-to-b from-amber-400 via-orange-500 to-rose-500 shadow-[0_0_14px_rgba(245,158,11,0.8)] md:left-1/2 md:-translate-x-1/2"
+          />
+          {k > 0 && (
             <motion.div
-              key={index}
-              variants={cardVariants}
-              whileHover={{ 
-                y: -10, 
-                scale: 1.02,
-                boxShadow: "0px 15px 25px rgba(245, 158, 11, 0.15)"
-              }}
-              className="bg-black/10 backdrop-blur-sm border border-gray-800 rounded-2xl p-8 shadow-lg transition-colors hover:border-amber-500/50"
-            >
-              <div className="flex flex-col md:flex-row md:justify-between md:items-start mb-6 border-b border-gray-700 pb-6">
-                <div>
-                  <h2 className="text-2xl font-bold text-white mb-2 flex items-center gap-3">
-                    <FaBriefcase className="text-amber-500" />
-                    {exp.role}
-                  </h2>
-                  <h3 className="text-xl text-gray-300 font-medium">
-                    {exp.company}
-                  </h3>
-                </div>
-                
-                <div className="mt-4 md:mt-0 text-sm text-gray-400 flex flex-col gap-2">
-                  {/* Conditionally rendering date and location so empty fields don't show blank icons */}
-                  {exp.date && (
-                    <span className="flex items-center gap-2">
-                      <FaCalendarAlt className="text-amber-500" />
-                      {exp.date}
-                    </span>
-                  )}
-                  {exp.location && (
-                    <span className="flex items-center gap-2">
-                      <FaMapMarkerAlt className="text-amber-500" />
-                      {exp.location}
-                    </span>
-                  )}
-                </div>
-              </div>
+              aria-hidden
+              style={{ top: glowY }}
+              className="absolute left-4 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber-300 shadow-[0_0_25px_8px_rgba(245,158,11,0.6)] md:left-1/2"
+            />
+          )}
 
-              <ul className="list-disc list-inside text-gray-300 space-y-3 leading-relaxed">
-                {exp.responsibilities.map((item, i) => (
-                  <li key={i}>{item}</li>
-                ))}
-              </ul>
-            </motion.div>
-          ))}
-        </motion.div>
+          <div className="flex flex-col gap-16">
+            {experiences.map((exp, index) => {
+              const right = index % 2 === 1;
+              return (
+                <div key={index} className={`relative flex pl-12 md:pl-0 ${right ? "md:justify-end" : "md:justify-start"}`}>
+                  {/* Node on the spine */}
+                  <motion.span
+                    aria-hidden
+                    initial={{ scale: 0 }}
+                    whileInView={{ scale: 1 }}
+                    viewport={{ once: true, amount: 0.8 }}
+                    transition={{ type: "spring", stiffness: 300, damping: 15 }}
+                    className="absolute left-4 top-10 z-10 flex h-8 w-8 -translate-x-1/2 items-center justify-center rounded-full border-2 border-amber-400 bg-black md:left-1/2"
+                  >
+                    <span className="h-2.5 w-2.5 animate-ping rounded-full bg-amber-400" />
+                  </motion.span>
+
+                  <Reveal from={right ? "right" : "left"} className="w-full md:w-[calc(50%-3rem)]">
+                    <TiltCard glow="rgba(245,158,11,0.18)">
+                      <div className="mb-6 flex flex-col border-b border-gray-700 pb-6 md:flex-row md:items-start md:justify-between">
+                        <div>
+                          <h2 className="mb-2 flex items-center gap-3 text-2xl font-bold text-white">
+                            <FaBriefcase className="text-amber-500" />
+                            {exp.role}
+                          </h2>
+                          <h3 className="text-xl font-medium text-gray-300">{exp.company}</h3>
+                        </div>
+                      </div>
+                      {(exp.date || exp.location) && (
+                        <div className="-mt-2 mb-6 flex flex-col gap-2 text-sm text-gray-400">
+                          {exp.date && (
+                            <span className="flex items-center gap-2">
+                              <FaCalendarAlt className="text-amber-500" />
+                              {exp.date}
+                            </span>
+                          )}
+                          {exp.location && (
+                            <span className="flex items-center gap-2">
+                              <FaMapMarkerAlt className="text-amber-500" />
+                              {exp.location}
+                            </span>
+                          )}
+                        </div>
+                      )}
+                      <ul className="list-inside list-disc space-y-3 leading-relaxed text-gray-300">
+                        {exp.responsibilities.map((item, i) => (
+                          <motion.li
+                            key={i}
+                            initial={{ opacity: 0, x: 20 }}
+                            whileInView={{ opacity: 1, x: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: 0.3 + i * 0.12 }}
+                          >
+                            {item}
+                          </motion.li>
+                        ))}
+                      </ul>
+                    </TiltCard>
+                  </Reveal>
+                </div>
+              );
+            })}
+          </div>
+        </div>
       </div>
     </main>
   );

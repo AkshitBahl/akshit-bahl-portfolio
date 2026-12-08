@@ -3,6 +3,11 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import SmoothScroll from "../components/motion/SmoothScroll";
+import ScrollProgress from "../components/motion/ScrollProgress";
+import CursorGlow from "../components/motion/CursorGlow";
+import BackgroundVideo from "../components/BackgroundVideo";
+import Background3D from "../components/three/Background3D";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -18,37 +23,21 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={inter.className}>
-        <Navbar /> 
-        
-        
-        {/* --- GLOBAL BACKGROUND SETUP --- */}
-        {/* 1. The Video Background */}
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="fixed inset-0 w-full h-full object-cover z-[-2] opacity-60"
-        >
-          <source src="/bg-video.mp4" type="video/mp4" />
-          {/* Fallback text if the browser doesn't support video */}
-          Your browser does not support the video tag.
-        </video>
-        
-        {/* 2. The dark gradient overlay (keeps your text readable) */}
-        <div className="fixed inset-0 z-[-1] bg-gradient-to-b from-black/40 via-black/70 to-black/90" />
-        {/* ------------------------------- */}
+      <body className={`${inter.className} overflow-x-hidden`}>
+        <SmoothScroll>
+          <ScrollProgress />
+          <Navbar />
 
+          {/* --- GLOBAL BACKGROUND: video, readability gradient, then the WebGL fly-through --- */}
+          <BackgroundVideo />
+          <div className="fixed inset-0 z-[-1] bg-gradient-to-b from-black/40 via-black/70 to-black/90" />
+          <Background3D />
+          <CursorGlow />
 
+          <div className="relative z-0 min-h-screen pt-20 text-white">{children}</div>
 
-        {/* Removed 'bg-black' from here since we now have a custom background behind it */}
-        <div className="pt-20 min-h-screen text-white relative z-0">
-          {children}
-        </div>
-
-
-        <Footer />
+          <Footer />
+        </SmoothScroll>
       </body>
     </html>
   );
